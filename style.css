@@ -1,0 +1,1709 @@
+/* ==============================================
+   WO SMOOTHIE — style.css
+   Clean Pastel Modern | Elegan & Minimalis
+   ============================================== */
+
+/* -----------------------------------------------
+   CSS VARIABLES: Color Palette & Typography
+----------------------------------------------- */
+:root {
+  /* 60% — Background Utama: Warm Cream Pastel */
+  --bg-main: #fdf6ee;
+  --bg-soft: #fef9f4;
+  --bg-card: #ffffff;
+
+  /* 30% — Sekunder: Ungu Pastel + Hijau Pastel */
+  --purple-light: #ede7f6;
+  --purple-mid: #d1c4e9;
+  --purple-dark: #9575cd;
+  --green-light: #e8f5e9;
+  --green-mid: #c8e6c9;
+  --green-accent: #66bb6a;
+
+  /* 10% — Aksen & Tombol: Coral/Orange Pastel */
+  --accent: #ff7043;
+  --accent-light: #ffccbc;
+  --accent-hover: #f4511e;
+
+  /* Teks */
+  --text-dark: #2d2d2d;
+  --text-mid: #5a5a5a;
+  --text-soft: #9e9e9e;
+  --text-white: #ffffff;
+
+  /* Utility */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.07);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.14);
+  --shadow-accent: 0 4px 16px rgba(255, 112, 67, 0.3);
+
+  /* Transisi */
+  --trans-fast: 0.18s ease;
+  --trans-mid: 0.28s ease;
+}
+
+/* -----------------------------------------------
+   RESET & BASE
+----------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Subtle dot-grid pattern untuk background yang tidak polos */
+  background-image: radial-gradient(
+    circle,
+    rgba(149, 117, 205, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: "Poppins", sans-serif;
+}
+input {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Utility: hidden */
+.hidden {
+  display: none !important;
+}
+
+/* -----------------------------------------------
+   TYPOGRAPHY: WO vs SMOOTHIE branding
+----------------------------------------------- */
+.wo-text {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  color: var(--purple-dark);
+  letter-spacing: -1px;
+}
+
+.smoothie-text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 3px;
+}
+
+/* -----------------------------------------------
+   STORE CLOSED OVERLAY
+----------------------------------------------- */
+#store-closed-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #fdf6ee 0%, #ede7f6 50%, #e8f5e9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 2rem;
+}
+
+.closed-content {
+  max-width: 400px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.closed-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.closed-title {
+  font-size: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.closed-message {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
+
+.closed-sub {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+
+/* Tombol tersembunyi seller di halaman tutup */
+.btn-seller-hidden {
+  padding: 0.4rem 1rem;
+  background: transparent;
+  border: 1px solid var(--purple-mid);
+  border-radius: var(--radius-xl);
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  opacity: 0.5;
+  transition: opacity var(--trans-fast);
+}
+
+.btn-seller-hidden:hover {
+  opacity: 1;
+}
+
+/* -----------------------------------------------
+   HEADER
+----------------------------------------------- */
+#main-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253, 246, 238, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--purple-mid);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  user-select: none;
+}
+
+.logo .wo-text {
+  font-size: 1.6rem;
+}
+.logo .smoothie-text {
+  font-size: 0.85rem;
+}
+
+/* Nav Buttons */
+.main-nav {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.nav-btn {
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  border: 1.5px solid transparent;
+  transition: all var(--trans-fast);
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  border-color: var(--purple-mid);
+}
+
+.nav-btn.nav-seller {
+  border-color: var(--accent-light);
+  color: var(--accent);
+  background: #fff8f6;
+}
+
+.nav-btn.nav-seller:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-accent);
+  transform: translateY(-1px);
+}
+
+/* -----------------------------------------------
+   VIEW SYSTEM (SPA toggle)
+----------------------------------------------- */
+.view {
+  display: none;
+}
+.view.active {
+  display: block;
+}
+
+/* -----------------------------------------------
+   HERO SECTION
+----------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 1.5rem 4rem;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    var(--purple-light) 0%,
+    var(--bg-main) 70%
+  );
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green-accent);
+  border: 1px solid var(--green-mid);
+  border-radius: var(--radius-xl);
+  padding: 0.3rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  line-height: 1;
+  margin-bottom: 1.4rem;
+}
+
+.hero-title .wo-text {
+  font-size: clamp(4.5rem, 14vw, 7.5rem);
+  display: block;
+}
+
+.hero-title .smoothie-text {
+  font-size: clamp(1.1rem, 3.5vw, 1.7rem);
+  letter-spacing: 6px;
+}
+
+.hero-slogan {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 2.2rem;
+}
+
+.hero-slogan em {
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.btn-hero {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-xl);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-accent);
+  transition: all var(--trans-mid);
+}
+
+.btn-hero:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(255, 112, 67, 0.4);
+}
+
+/* Dekorasi lingkaran di hero */
+.hero-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.25;
+}
+
+.deco-1 {
+  width: 340px;
+  height: 340px;
+  background: var(--purple-mid);
+  top: -80px;
+  right: -80px;
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.deco-2 {
+  width: 200px;
+  height: 200px;
+  background: var(--accent-light);
+  bottom: 40px;
+  left: -60px;
+  animation: floatSlow 9s ease-in-out infinite reverse;
+}
+
+.deco-3 {
+  width: 100px;
+  height: 100px;
+  background: var(--green-mid);
+  bottom: 100px;
+  right: 80px;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* -----------------------------------------------
+   MENU SECTION
+----------------------------------------------- */
+.menu-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+}
+
+.menu-group {
+  margin-bottom: 3rem;
+}
+
+.menu-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  position: relative;
+  padding-left: 0.8rem;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: 3px;
+  height: 70%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.scroll-hint {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  letter-spacing: 0.5px;
+}
+
+/* Horizontal Scroll Container */
+.menu-scroll-wrapper {
+  overflow-x: auto;
+  padding-bottom: 0.8rem;
+  /* Hide scrollbar visually but keep functional */
+  scrollbar-width: thin;
+  scrollbar-color: var(--purple-mid) transparent;
+}
+
+.menu-scroll-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+.menu-scroll-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+.menu-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: var(--purple-mid);
+  border-radius: 2px;
+}
+
+.menu-row {
+  display: flex;
+  gap: 1.2rem;
+  width: max-content;
+  padding: 0.4rem 0.2rem;
+}
+
+/* -----------------------------------------------
+   MENU CARD
+----------------------------------------------- */
+.menu-card {
+  position: relative;
+  width: 200px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: visible;
+  transition:
+    transform var(--trans-mid),
+    box-shadow var(--trans-mid);
+  border: 1.5px solid rgba(209, 196, 233, 0.4);
+  flex-shrink: 0;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Gambar card */
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .card-img {
+  transform: scale(1.05);
+}
+
+.card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+}
+
+/* Body card */
+.card-body {
+  padding: 0.9rem 1rem 0.6rem;
+}
+
+.card-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+}
+
+.card-sub {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  margin-bottom: 0.3rem;
+}
+
+.card-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Badge Custom */
+.custom-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-xl);
+  letter-spacing: 0.3px;
+  z-index: 2;
+}
+
+/* Tombol Tambah (+) */
+.btn-add {
+  position: absolute;
+  bottom: -14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-accent);
+  transition: all var(--trans-fast);
+  line-height: 1;
+  z-index: 5;
+}
+
+.btn-add:hover {
+  background: var(--accent-hover);
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 6px 18px rgba(255, 112, 67, 0.45);
+}
+
+.btn-add:active {
+  transform: scale(0.93);
+}
+
+/* -----------------------------------------------
+   FOOTER
+----------------------------------------------- */
+.site-footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--purple-light);
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-bottom: 1.2rem;
+}
+
+.footer-brand .wo-text {
+  font-size: 1.4rem;
+}
+.footer-brand .smoothie-text {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-link {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color var(--trans-fast);
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+.footer-icon {
+  font-size: 0.9rem;
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  letter-spacing: 0.3px;
+}
+
+/* -----------------------------------------------
+   FLOATING CART BUTTON (The Cup)
+----------------------------------------------- */
+.cart-float {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 200;
+  width: 60px;
+  height: 60px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(255, 112, 67, 0.45);
+  animation: floatCup 3s ease-in-out infinite;
+  transition:
+    transform var(--trans-fast),
+    box-shadow var(--trans-fast);
+}
+
+.cart-float:hover {
+  transform: scale(1.1) translateY(-4px);
+  box-shadow: 0 10px 32px rgba(255, 112, 67, 0.55);
+  animation-play-state: paused;
+}
+
+.cart-cup-icon {
+  font-size: 1.6rem;
+}
+
+/* Badge angka di cart */
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--purple-dark);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-main);
+  padding: 0 4px;
+}
+
+/* Animasi wiggle saat item ditambahkan */
+.cart-float.wiggle {
+  animation:
+    wiggle 0.35s ease,
+    floatCup 3s ease-in-out 0.35s infinite;
+}
+
+/* -----------------------------------------------
+   MODAL OVERLAY & BOX
+----------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(45, 45, 45, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Di desktop, modal muncul di tengah */
+@media (min-width: 640px) {
+  .modal-overlay {
+    align-items: center;
+    padding: 2rem;
+  }
+}
+
+.modal-box {
+  background: var(--bg-soft);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.8rem 1.5rem 2rem;
+  animation: slideUp 0.3s ease;
+  box-shadow: var(--shadow-lg);
+  /* Scrollbar tipis */
+  scrollbar-width: thin;
+  scrollbar-color: var(--purple-mid) transparent;
+}
+
+@media (min-width: 640px) {
+  .modal-box {
+    border-radius: var(--radius-xl);
+    animation: fadeInScale 0.28s ease;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+  background: var(--purple-light);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--trans-fast);
+}
+
+.modal-close:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* -----------------------------------------------
+   CART ITEMS LIST (di dalam modal)
+----------------------------------------------- */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  min-height: 60px;
+}
+
+/* Item baris */
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--purple-light);
+  animation: fadeInUp 0.2s ease;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart-item-sub {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  margin-bottom: 0.35rem;
+}
+
+.cart-item-price {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Kontrol qty */
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--trans-fast);
+}
+
+.qty-btn.minus {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+.qty-btn.minus:hover {
+  background: var(--purple-mid);
+}
+
+.qty-btn.plus {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.qty-btn.plus:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.qty-num {
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+  color: var(--text-dark);
+}
+
+/* Tombol hapus item */
+.item-remove-btn {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  background: none;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--trans-fast);
+  align-self: flex-start;
+}
+
+.item-remove-btn:hover {
+  color: #e53935;
+  background: #fde8e8;
+}
+
+/* Keranjang kosong */
+.cart-empty {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.cart-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* -----------------------------------------------
+   CART SUMMARY
+----------------------------------------------- */
+.cart-summary {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--purple-light);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  padding: 0.2rem 0;
+}
+
+.summary-divider {
+  height: 1px;
+  background: var(--purple-light);
+  margin: 0.5rem 0;
+}
+
+.total-row {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.total-row span:last-child {
+  color: var(--accent);
+}
+
+/* -----------------------------------------------
+   FORM SECTION
+----------------------------------------------- */
+.form-section {
+  margin-bottom: 1.4rem;
+}
+
+.form-section-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--purple-light);
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.2px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--purple-mid);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  background: var(--bg-card);
+  color: var(--text-dark);
+  outline: none;
+  transition:
+    border-color var(--trans-fast),
+    box-shadow var(--trans-fast);
+}
+
+.form-input:focus {
+  border-color: var(--purple-dark);
+  box-shadow: 0 0 0 3px rgba(149, 117, 205, 0.15);
+}
+
+.form-input::placeholder {
+  color: var(--text-soft);
+}
+
+/* Pilihan Pembayaran */
+.payment-options {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.payment-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.5rem;
+  border: 1.5px solid var(--purple-mid);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  transition: all var(--trans-fast);
+  background: var(--bg-card);
+  user-select: none;
+}
+
+.payment-option input {
+  display: none;
+}
+
+.payment-option:has(input:checked),
+.payment-option.selected {
+  border-color: var(--accent);
+  background: #fff8f6;
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.12);
+}
+
+.payment-icon {
+  font-size: 1.1rem;
+}
+
+/* -----------------------------------------------
+   CHECKOUT BUTTON
+----------------------------------------------- */
+.btn-checkout {
+  width: 100%;
+  padding: 0.95rem;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-xl);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-accent);
+  transition: all var(--trans-mid);
+}
+
+.btn-checkout:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 112, 67, 0.45);
+}
+
+.btn-checkout:active {
+  transform: scale(0.98);
+}
+
+/* -----------------------------------------------
+   MODAL KONFIRMASI
+----------------------------------------------- */
+.modal-confirm {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  max-width: 380px;
+}
+
+.confirm-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.confirm-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--text-dark);
+}
+
+.confirm-text {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 1.6rem;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.btn-cancel {
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--purple-mid);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  background: var(--bg-card);
+  transition: all var(--trans-fast);
+}
+
+.btn-cancel:hover {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+.btn-confirm {
+  padding: 0.6rem 1.6rem;
+  border-radius: var(--radius-xl);
+  background: var(--accent);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-accent);
+  transition: all var(--trans-fast);
+}
+
+.btn-confirm:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+/* -----------------------------------------------
+   MODAL PASSWORD
+----------------------------------------------- */
+.modal-password {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  max-width: 360px;
+}
+
+.pass-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.pass-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--text-dark);
+}
+
+.pass-sub {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-bottom: 1.2rem;
+}
+
+.pass-error {
+  font-size: 0.8rem;
+  color: #e53935;
+  margin-top: -0.4rem;
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+
+/* -----------------------------------------------
+   MODAL CUSTOM MIX
+----------------------------------------------- */
+.modal-custom {
+  padding: 2rem 1.8rem 2.5rem;
+  max-width: 400px;
+}
+
+.custom-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--text-dark);
+}
+
+.custom-sub {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  margin-bottom: 1.2rem;
+}
+
+.fruit-checkboxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.fruit-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--purple-mid);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  transition: all var(--trans-fast);
+  background: var(--bg-card);
+  user-select: none;
+}
+
+.fruit-option input {
+  display: none;
+}
+
+.fruit-option:has(input:checked) {
+  border-color: var(--accent);
+  background: #fff8f6;
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.12);
+}
+
+.fruit-emoji {
+  font-size: 1.1rem;
+}
+
+.custom-error {
+  font-size: 0.8rem;
+  color: #e53935;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* -----------------------------------------------
+   SELLER DASHBOARD
+----------------------------------------------- */
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.dashboard-sub {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+/* Toggle Buka/Tutup Toko */
+.store-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--bg-card);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--purple-mid);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  white-space: nowrap;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--purple-mid);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.25s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--accent);
+}
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1rem;
+  text-align: center;
+  border: 1px solid var(--purple-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-num {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+/* Orders Table */
+.orders-wrap {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--purple-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.orders-title {
+  padding: 1.1rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--purple-light);
+}
+
+.orders-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.orders-empty span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 600px;
+}
+
+.orders-table th {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  background: var(--purple-light);
+  color: var(--text-mid);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.orders-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--purple-light);
+  color: var(--text-dark);
+  vertical-align: top;
+}
+
+.orders-table tr:last-child td {
+  border-bottom: none;
+}
+
+.orders-table tr:hover td {
+  background: var(--bg-main);
+}
+
+/* Badge pembayaran */
+.pay-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.pay-badge.qris {
+  background: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+.pay-badge.cod {
+  background: var(--green-light);
+  color: var(--green-accent);
+}
+
+/* Tombol "Tandai Selesai" */
+.btn-done {
+  padding: 0.35rem 0.8rem;
+  background: var(--green-light);
+  color: var(--green-accent);
+  border: 1px solid var(--green-mid);
+  border-radius: var(--radius-xl);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all var(--trans-fast);
+}
+
+.btn-done:hover {
+  background: var(--green-accent);
+  color: white;
+  border-color: var(--green-accent);
+}
+
+/* Row selesai */
+.order-done td {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.order-done .btn-done {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* -----------------------------------------------
+   TOAST NOTIFICATION
+----------------------------------------------- */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text-dark);
+  color: white;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.82rem;
+  font-weight: 500;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* -----------------------------------------------
+   ANIMATIONS
+----------------------------------------------- */
+
+/* Float naik-turun halus untuk cup cart */
+@keyframes floatCup {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Float halus untuk dekorasi hero */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.03);
+  }
+}
+
+/* Wiggle untuk cup saat item ditambahkan */
+@keyframes wiggle {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-6px) rotate(-8deg);
+  }
+  40% {
+    transform: translateY(-2px) rotate(8deg);
+  }
+  60% {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+  80% {
+    transform: translateY(-1px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Fade in dari bawah */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide up (modal mobile) */
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Fade in scale (modal desktop) */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Float untuk icon halaman tutup */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+/* -----------------------------------------------
+   RESPONSIVE — MOBILE
+----------------------------------------------- */
+@media (max-width: 639px) {
+  .header-inner {
+    padding: 0.8rem 1rem;
+  }
+  .logo .wo-text {
+    font-size: 1.3rem;
+  }
+  .logo .smoothie-text {
+    font-size: 0.72rem;
+  }
+  .nav-btn {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .hero {
+    padding: 4rem 1rem 3rem;
+    min-height: 85vh;
+  }
+  .hero-title .wo-text {
+    font-size: clamp(4rem, 18vw, 6rem);
+  }
+
+  .menu-section {
+    padding: 2rem 1rem 1.5rem;
+  }
+  .menu-card {
+    width: 170px;
+  }
+  .card-img-wrap {
+    height: 130px;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .dashboard-header {
+    flex-direction: column;
+  }
+  .dashboard-title {
+    font-size: 1.2rem;
+  }
+
+  .payment-options {
+    flex-direction: column;
+  }
+
+  .cart-float {
+    bottom: 20px;
+    right: 16px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .modal-box {
+    padding: 1.5rem 1.2rem 1.8rem;
+  }
+
+  .confirm-actions {
+    flex-direction: column;
+  }
+  .btn-cancel,
+  .btn-confirm {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem;
+  }
+
+  .fruit-checkboxes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* -----------------------------------------------
+   RESPONSIVE — LARGE DESKTOP
+----------------------------------------------- */
+@media (min-width: 1024px) {
+  .menu-card {
+    width: 220px;
+  }
+  .card-img-wrap {
+    height: 170px;
+  }
+  .card-name {
+    font-size: 0.92rem;
+  }
+  .card-price {
+    font-size: 0.95rem;
+  }
+}

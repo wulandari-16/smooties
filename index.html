@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WO SMOOTHIE — Fresh Every Day</title>
+
+    <!-- Google Fonts: Playfair Display (untuk "WO") + Poppins (untuk "SMOOTHIE" & body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Link ke file CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- =============================================
+       OVERLAY: TOKO TUTUP
+       Ditampilkan saat seller menutup toko
+  ============================================= -->
+    <div id="store-closed-overlay" class="hidden">
+      <div class="closed-content">
+        <div class="closed-icon">🛌</div>
+        <h2 class="closed-title">
+          <span class="wo-text">WO</span>
+          <span class="smoothie-text">SMOOTHIE</span>
+        </h2>
+        <p class="closed-message">
+          sedang beristirahat untuk menyiapkan<br />
+          kesegaran esok hari.
+        </p>
+        <p class="closed-sub">Sampai jumpa besok, Kak! 🍓</p>
+        <!-- Tombol tersembunyi untuk akses seller saat tutup -->
+        <button id="closed-seller-btn" class="btn-seller-hidden">
+          Masuk Seller
+        </button>
+      </div>
+    </div>
+
+    <!-- =============================================
+       HEADER & NAVIGASI UTAMA
+  ============================================= -->
+    <header id="main-header">
+      <div class="header-inner">
+        <!-- Logo -->
+        <div class="logo" id="nav-home">
+          <span class="wo-text">WO</span>
+          <span class="smoothie-text">SMOOTHIE</span>
+        </div>
+        <!-- Navigasi -->
+        <nav class="main-nav">
+          <button class="nav-btn active" id="nav-menu-btn">Menu Utama</button>
+          <button class="nav-btn nav-seller" id="nav-seller-btn">
+            Akses Seller
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =============================================
+       TAMPILAN 1: BERANDA & MENU UTAMA (Customer View)
+  ============================================= -->
+    <main id="view-customer" class="view active">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">🍃 100% Fresh Fruit</div>
+          <h1 class="hero-title">
+            <span class="wo-text">WO</span><br />
+            <span class="smoothie-text">SMOOTHIE</span>
+          </h1>
+          <p class="hero-slogan">
+            Setiap tegukan adalah taman buah dalam gelas.<br />
+            <em>Segar, asli, tanpa basa-basi.</em>
+          </p>
+          <a href="#menu-section" class="btn-hero">Lihat Menu ↓</a>
+        </div>
+        <div class="hero-deco">
+          <div class="deco-circle deco-1"></div>
+          <div class="deco-circle deco-2"></div>
+          <div class="deco-circle deco-3"></div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu-section" class="menu-section">
+        <!-- ── Menu Utama ── -->
+        <div class="menu-group">
+          <div class="menu-group-header">
+            <h2 class="section-title">Menu Utama</h2>
+            <span class="scroll-hint">geser →</span>
+          </div>
+          <div class="menu-scroll-wrapper">
+            <div class="menu-row" id="menu-main">
+              <!-- Card: Smoothie Alpukat -->
+              <div
+                class="menu-card"
+                data-id="1"
+                data-name="Smoothie Alpukat"
+                data-price="19000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/alpukat.jpeg"
+                    alt="Smoothie Alpukat"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Smoothie Alpukat</h3>
+                  <p class="card-price">Rp 19.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart(1, 'Smoothie Alpukat', 19000)"
+                  aria-label="Tambah Smoothie Alpukat"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+
+              <!-- Card: Smoothie Buah Naga -->
+              <div
+                class="menu-card"
+                data-id="2"
+                data-name="Smoothie Buah Naga"
+                data-price="19000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/naga.jpeg"
+                    alt="Smoothie Buah Naga"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Smoothie Buah Naga</h3>
+                  <p class="card-price">Rp 19.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart(2, 'Smoothie Buah Naga', 19000)"
+                  aria-label="Tambah Smoothie Buah Naga"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+
+              <!-- Card: Smoothie Mangga -->
+              <div
+                class="menu-card"
+                data-id="3"
+                data-name="Smoothie Mangga"
+                data-price="19000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/mangga.jpeg"
+                    alt="Smoothie Mangga"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Smoothie Mangga</h3>
+                  <p class="card-price">Rp 19.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart(3, 'Smoothie Mangga', 19000)"
+                  aria-label="Tambah Smoothie Mangga"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Menu Mix ── -->
+        <div class="menu-group">
+          <div class="menu-group-header">
+            <h2 class="section-title">Menu Mix</h2>
+            <span class="scroll-hint">geser →</span>
+          </div>
+          <div class="menu-scroll-wrapper">
+            <div class="menu-row" id="menu-mix">
+              <!-- Card: Mix Pisang Mangga -->
+              <div
+                class="menu-card"
+                data-id="4"
+                data-name="Mix Pisang Mangga"
+                data-price="19000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/mix mangga pisang.jpeg"
+                    alt="Mix Pisang Mangga"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Mix Pisang Mangga</h3>
+                  <p class="card-price">Rp 19.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart(4, 'Mix Pisang Mangga', 19000)"
+                  aria-label="Tambah Mix Pisang Mangga"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+
+              <!-- Card: Mix Pisang Alpukat -->
+              <div
+                class="menu-card"
+                data-id="5"
+                data-name="Mix Pisang Alpukat"
+                data-price="19000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/mix alpukat pisang.jpeg"
+                    alt="Mix Pisang Alpukat"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Mix Pisang Alpukat</h3>
+                  <p class="card-price">Rp 19.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart(5, 'Mix Pisang Alpukat', 19000)"
+                  aria-label="Tambah Mix Pisang Alpukat"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+
+              <!-- Card: Mix Pisang Naga -->
+              <div
+                class="menu-card"
+                data-id="6"
+                data-name="Mix Pisang Naga"
+                data-price="19000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/mix naga pisang.jpeg"
+                    alt="Mix Pisang Naga"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Mix Pisang Naga</h3>
+                  <p class="card-price">Rp 19.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart(6, 'Mix Pisang Naga', 19000)"
+                  aria-label="Tambah Mix Pisang Naga"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+
+              <!-- Card: Custom Mix -->
+              <div
+                class="menu-card card-custom"
+                data-id="7"
+                data-name="Custom Mix"
+                data-price="20000"
+              >
+                <div class="card-img-wrap">
+                  <img
+                    src="images/mix.png"
+                    alt="Custom Mix"
+                    class="card-img"
+                    loading="lazy"
+                  />
+                  <div class="card-img-overlay"></div>
+                  <div class="custom-badge">✨ Custom</div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">Custom Mix</h3>
+                  <p class="card-sub">Pilih buahnya sendiri!</p>
+                  <p class="card-price">Rp 20.000</p>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="
+                    addToCart(7, 'Custom Mix (Pilih Sendiri)', 20000, true)
+                  "
+                  aria-label="Tambah Custom Mix"
+                >
+                  <span>+</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="wo-text">WO</span>
+            <span class="smoothie-text">SMOOTHIE</span>
+          </div>
+          <div class="footer-contacts">
+            <a
+              href="https://wa.me/6287881711443"
+              class="footer-link"
+              target="_blank"
+            >
+              <span class="footer-icon">📱</span> WhatsApp: 0878-8171-1443
+            </a>
+            <a
+              href="https://instagram.com/wosmoothie"
+              class="footer-link"
+              target="_blank"
+            >
+              <span class="footer-icon">📸</span> Instagram: @wosmoothie
+            </a>
+            <p class="footer-link">
+              <span class="footer-icon">📍</span> Talang, Kab. Tegal, Jawa
+              Tengah.
+            </p>
+          </div>
+          <p class="footer-copy">© 2025 WO SMOOTHIE — All rights reserved.</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =============================================
+       TAMPILAN 2: SELLER DASHBOARD
+  ============================================= -->
+    <main id="view-seller" class="view hidden">
+      <section class="dashboard">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+          <div>
+            <h2 class="dashboard-title">Dashboard Seller</h2>
+            <p class="dashboard-sub">Kelola pesanan masuk & status toko</p>
+          </div>
+          <!-- Toggle Buka/Tutup Toko -->
+          <div class="store-toggle-wrap">
+            <span class="toggle-label" id="store-status-label"
+              >🟢 Toko Buka</span
+            >
+            <label class="toggle-switch">
+              <input type="checkbox" id="store-toggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Statistik Singkat -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-pending">0</span>
+            <span class="stat-label">Pesanan Aktif</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-done">0</span>
+            <span class="stat-label">Selesai Hari Ini</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-revenue">Rp 0</span>
+            <span class="stat-label">Total Pendapatan</span>
+          </div>
+        </div>
+
+        <!-- Tabel Antrean Pesanan -->
+        <div class="orders-wrap">
+          <h3 class="orders-title">Antrean Pesanan</h3>
+          <div id="orders-empty" class="orders-empty">
+            <span>☕</span>
+            <p>Belum ada pesanan masuk.</p>
+          </div>
+          <div class="table-wrap" id="orders-table-wrap">
+            <table class="orders-table" id="orders-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nama</th>
+                  <th>Menu</th>
+                  <th>Pembayaran</th>
+                  <th>Nomor HP</th>
+                  <th>Catatan</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <!-- Diisi oleh JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =============================================
+       FLOATING CART BUTTON (The Smoothie Cup 🥤)
+  ============================================= -->
+    <button
+      id="cart-float-btn"
+      class="cart-float hidden"
+      aria-label="Buka Keranjang"
+      onclick="openCart()"
+    >
+      <span class="cart-cup-icon">🥤</span>
+      <span class="cart-badge hidden" id="cart-badge">0</span>
+    </button>
+
+    <!-- =============================================
+       MODAL: KERANJANG & CHECKOUT
+  ============================================= -->
+    <div
+      id="cart-modal"
+      class="modal-overlay hidden"
+      onclick="handleModalBackdropClick(event)"
+    >
+      <div class="modal-box" id="cart-modal-box">
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h3 class="modal-title">🛒 Keranjang Kamu</h3>
+          <button class="modal-close" onclick="closeCart()" aria-label="Tutup">
+            ✕
+          </button>
+        </div>
+
+        <!-- List Item Keranjang -->
+        <div class="cart-items" id="cart-items-list">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+
+        <!-- Ringkasan Total -->
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">Rp 0</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="cart-total">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Form Identitas & Detail Pesanan -->
+        <div class="form-section">
+          <h4 class="form-section-title">Detail Pesanan</h4>
+
+          <div class="form-group">
+            <label class="form-label" for="buyer-name">Nama Pembeli *</label>
+            <input
+              type="text"
+              id="buyer-name"
+              class="form-input"
+              placeholder="Masukkan nama kamu ya..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="buyer-contact">Nomor HP *</label>
+            <input
+              type="tel"
+              id="buyer-contact"
+              class="form-input"
+              placeholder="Contoh: 0812-3456-7890"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-note">Catatan Tambahan</label>
+            <input
+              type="text"
+              id="order-note"
+              class="form-input"
+              placeholder="Contoh: kurangi es, tambah susu, perbanyak buah mangganya..."
+            />
+          </div>
+
+          <!-- Pilihan Pembayaran -->
+          <div class="form-group">
+            <label class="form-label">Metode Pembayaran *</label>
+            <div class="payment-options">
+              <label class="payment-option" id="pay-qris-label">
+                <input type="radio" name="payment" value="QRIS" id="pay-qris" />
+                <span class="payment-icon">📲</span>
+                <span>QRIS</span>
+              </label>
+              <label class="payment-option" id="pay-cod-label">
+                <input type="radio" name="payment" value="COD" id="pay-cod" />
+                <span class="payment-icon">💵</span>
+                <span>COD</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Checkout -->
+        <button
+          class="btn-checkout"
+          id="checkout-btn"
+          onclick="initiateCheckout()"
+        >
+          Kirim Pesanan 🚀
+        </button>
+      </div>
+    </div>
+
+    <!-- =============================================
+       MODAL: KONFIRMASI CHECKOUT (Double Confirmation)
+  ============================================= -->
+    <div
+      id="confirm-modal"
+      class="modal-overlay hidden"
+      onclick="handleConfirmBackdropClick(event)"
+    >
+      <div class="modal-box modal-confirm" id="confirm-modal-box">
+        <div class="confirm-icon">🧾</div>
+        <h3 class="confirm-title">Konfirmasi Pesanan</h3>
+        <p class="confirm-text">
+          Apakah kamu yakin ingin mengirim pesanan ini?<br />
+          <strong>Pesanan tidak bisa diubah setelah dikirim.</strong>
+        </p>
+        <div class="confirm-actions">
+          <button class="btn-cancel" onclick="closeConfirm()">Batal</button>
+          <button class="btn-confirm" onclick="confirmCheckout()">
+            Ya, Kirim! 🍹
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================================
+       MODAL: PASSWORD SELLER
+  ============================================= -->
+    <div
+      id="password-modal"
+      class="modal-overlay hidden"
+      onclick="handlePasswordBackdropClick(event)"
+    >
+      <div class="modal-box modal-password" id="password-modal-box">
+        <div class="pass-icon">🔐</div>
+        <h3 class="pass-title">Akses Seller</h3>
+        <p class="pass-sub">Masukkan password untuk melanjutkan.</p>
+        <div class="form-group">
+          <input
+            type="password"
+            id="seller-password-input"
+            class="form-input"
+            placeholder="Password seller..."
+            onkeydown="handlePasswordEnter(event)"
+          />
+        </div>
+        <p class="pass-error hidden" id="pass-error">
+          Password salah. Coba lagi.
+        </p>
+        <div class="confirm-actions">
+          <button class="btn-cancel" onclick="closePasswordModal()">
+            Batal
+          </button>
+          <button class="btn-confirm" onclick="verifySellerPassword()">
+            Masuk
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================================
+       MODAL: CUSTOM MIX BUAH
+  ============================================= -->
+    <div
+      id="custom-modal"
+      class="modal-overlay hidden"
+      onclick="handleCustomBackdropClick(event)"
+    >
+      <div class="modal-box modal-custom" id="custom-modal-box">
+        <h3 class="custom-title">✨ Custom Mix</h3>
+        <p class="custom-sub">Pilih buah yang kamu inginkan (minimal 2):</p>
+        <div class="fruit-checkboxes">
+          <label class="fruit-option">
+            <input type="checkbox" name="fruit" value="Alpukat" />
+            <span class="fruit-emoji">🥑</span>
+            <span>Alpukat</span>
+          </label>
+          <label class="fruit-option">
+            <input type="checkbox" name="fruit" value="Buah Naga" />
+            <span class="fruit-emoji">🐉</span>
+            <span>Buah Naga</span>
+          </label>
+          <label class="fruit-option">
+            <input type="checkbox" name="fruit" value="Mangga" />
+            <span class="fruit-emoji">🥭</span>
+            <span>Mangga</span>
+          </label>
+          <label class="fruit-option">
+            <input type="checkbox" name="fruit" value="Pisang" />
+            <span class="fruit-emoji">🍌</span>
+            <span>Pisang</span>
+          </label>
+        </div>
+        <p class="custom-error hidden" id="custom-error">
+          Pilih minimal 2 buah ya!
+        </p>
+        <div class="confirm-actions">
+          <button class="btn-cancel" onclick="closeCustomModal()">Batal</button>
+          <button class="btn-confirm" onclick="confirmCustomMix()">
+            Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================================
+       TOAST NOTIFICATION
+  ============================================= -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Link ke file JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
